@@ -372,6 +372,8 @@ compre-mais-db/
 
 ## Referências
 
+O repositório [rafaelq80/mysql_ad](https://github.com/rafaelq80/mysql_ad), de Rafael (GitHub: `rafaelq80`), é uma referência didática deste projeto no contexto do Bootcamp de Analista de Dados da Generation Brasil. O material reúne recursos de apoio ao ensino de MySQL e SQL.
+
 | Recurso | Link |
 |---|---|
 | MySQL 8.4 Reference Manual | [dev.mysql.com/doc/refman/8.4](https://dev.mysql.com/doc/refman/8.4/en/) |

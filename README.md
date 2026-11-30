@@ -1,71 +1,66 @@
 <div align="center">
 
-# 🛒 Compre+ · Base de Dados de Vendas
+# Compre+ | Banco de Dados de Vendas
 
-### Um Star Schema completo em MySQL para praticar SQL e Análise de Dados
+**Modelagem dimensional, SQL e análise de dados aplicados ao varejo omnichannel**
 
-<br />
+Projeto educacional · Bootcamp de Analista de Dados — Generation Brasil
 
-![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-![Modelo](https://img.shields.io/badge/Modelo-Star_Schema-F59E0B?style=for-the-badge)
-![Registros](https://img.shields.io/badge/Registros-12.126-10B981?style=for-the-badge)
-![Engine](https://img.shields.io/badge/Engine-InnoDB-6366F1?style=for-the-badge)
-![Charset](https://img.shields.io/badge/Charset-utf8mb4-EC4899?style=for-the-badge)
-
-<br />
-
-[**Sobre**](#-sobre-o-projeto) ·
-[**Modelo**](#-modelo-de-dados) ·
-[**Começando**](#-começando) ·
-[**Dados "sujos"**](#-dados-sujos-de-propósito) ·
-[**Consultas**](#-consultas-de-exemplo) ·
-[**Estrutura**](#-estrutura-do-repositório)
+![MySQL](https://img.shields.io/badge/MySQL-8.0+-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Modelo](https://img.shields.io/badge/Modelagem-Star_Schema-475569?style=flat-square)
+![Registros](https://img.shields.io/badge/Registros-12.126-0F766E?style=flat-square)
+![InnoDB](https://img.shields.io/badge/Engine-InnoDB-475569?style=flat-square)
 
 </div>
 
-<br />
+## Sumário
 
----
+- [Sobre o projeto](#sobre-o-projeto)
+- [Cenário de negócio](#cenário-de-negócio)
+- [Modelo de dados](#modelo-de-dados)
+- [Instalação e execução](#instalação-e-execução)
+- [Qualidade dos dados](#qualidade-dos-dados)
+- [Consultas analíticas](#consultas-analíticas)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Especificações técnicas](#especificações-técnicas)
+- [Referências](#referências)
 
-## 📖 Sobre o projeto
+## Sobre o projeto
 
-A **Compre+** é uma rede varejista **fictícia** que vende por **lojas físicas, site e aplicativo**, caracterizando um cenário **omnichannel**. Este repositório entrega uma base de dados pronta para estudo, criada com um único script SQL.
+A **Compre+** é uma rede varejista fictícia que opera por meio de lojas físicas, comércio eletrônico e aplicativos móveis. O banco de dados `db_vendas` foi desenvolvido no contexto do **Bootcamp de Analista de Dados da Generation Brasil**, com finalidade educacional e foco na aplicação prática de conceitos de bancos de dados relacionais, SQL e análise de dados.
 
-O banco `db_vendas` foi modelado em **Star Schema** (modelo estrela), a estrutura mais usada em projetos de **Business Intelligence**, **Data Warehousing** e **dashboards**.
+O projeto simula um ambiente de vendas omnichannel utilizando modelagem dimensional (**Star Schema**), amplamente adotada em soluções de Business Intelligence (BI) e Data Warehousing. A base reúne 12.126 registros distribuídos entre uma tabela fato e quatro tabelas dimensão, contemplando vendas realizadas entre 2023 e 2025.
 
-> 💡 **Para quem é?** Estudantes e profissionais que querem praticar `SELECT`, `JOIN`, agregações e tratamento de dados com um cenário realista, sem precisar montar tudo do zero.
+### Objetivos de aprendizagem
 
-### ✨ Destaques
+- Compreender a modelagem dimensional, a granularidade e os relacionamentos entre tabelas.
+- Desenvolver consultas SQL com filtros, junções, agregações e funções de tratamento de dados.
+- Identificar inconsistências e aplicar técnicas de limpeza e preparação de dados.
+- Construir indicadores de desempenho comercial e interpretar resultados de negócio.
+- Preparar dados para análises e visualizações em ferramentas como Power BI e Tableau.
 
-| | |
+### Características da solução
+
+| Característica | Descrição |
 |---|---|
-| ⚡ **Um comando, base pronta** | Um único arquivo cria o banco, as tabelas e todos os dados |
-| 🔁 **Reproduzível** | Os dados são gerados de forma determinística: toda execução produz a mesma base |
-| ⭐ **Star Schema de verdade** | 1 tabela fato + 4 dimensões, com chaves e relacionamentos 1:N declarados |
-| 🧹 **Base "suja" de propósito** | Nulos, duplicatas e padronizações inconsistentes para treinar limpeza de dados |
-| ✅ **Validação embutida** | Consultas de conferência de integridade e volume no próprio script |
-| 📊 **Pronta para BI** | Estrutura ideal para Power BI, Tableau e similares |
+| Reprodutibilidade | Geração determinística dos dados por meio de um único script SQL. |
+| Modelagem dimensional | Uma tabela fato e quatro dimensões com chaves e relacionamentos definidos. |
+| Qualidade dos dados | Inconsistências intencionais para atividades de diagnóstico e tratamento. |
+| Validação | Consultas de conferência de volume e integridade incluídas no script. |
+| Aplicação analítica | Estrutura adequada para exercícios de SQL e projetos de BI. |
 
-<br />
+## Cenário de negócio
 
----
+Cada venda registra: **produto**, **quantidade**, **preço praticado**, **desconto**, **data**, **loja ou canal** e **status do pedido**. A estrutura permite investigar questões de negócio como:
 
-## 🧩 Cenário de negócio
+- Qual é o faturamento mensal e anual da Compre+?
+- Quais categorias e produtos vendem mais?
+- Qual canal (loja física, site ou app) tem o melhor desempenho?
+- Quais regiões do Brasil apresentam melhores resultados?
+- Quem são os clientes que mais compram?
+- Qual é o impacto dos pedidos devolvidos no resultado?
 
-Cada venda registra: **produto**, **quantidade**, **preço praticado**, **desconto**, **data**, **loja ou canal** e **status do pedido**. Com isso, dá para responder perguntas como:
-
-- 💰 Quanto a Compre+ faturou por mês e por ano?
-- 📦 Quais categorias e produtos vendem mais?
-- 🏪 Qual canal (loja física, site ou app) tem o melhor desempenho?
-- 🗺️ Quais regiões do Brasil apresentam melhores resultados?
-- 👥 Quem são os clientes que mais compram?
-- ↩️ Qual é o impacto dos pedidos devolvidos no resultado?
-
-<br />
-
----
-
-## ⭐ Modelo de dados
+## Modelo de dados
 
 A tabela **`fato_vendas`** fica no centro e se relaciona diretamente com as quatro dimensões. As dimensões **não** se relacionam entre si.
 
@@ -136,30 +131,28 @@ erDiagram
     }
 ```
 
-### 🔬 Granularidade
+### Granularidade
 
-> **Uma linha de `fato_vendas` representa uma ocorrência de venda de um produto, em uma loja, em uma determinada data.**
+Cada linha de `fato_vendas` representa uma ocorrência de venda de um produto, associada a um ponto de venda e a uma data. A contagem de linhas não deve ser interpretada como número de pedidos distintos, pois o modelo apresentado não possui um identificador de pedido separado.
 
-### 🧮 Regra de cálculo
+### Regra de cálculo do valor da venda
 
 ```text
 valor_total = quantidade × preco_unitario × (1 − desconto)
 ```
 
-### 📋 Tabelas
+### Tabelas
 
 | Tipo | Tabela | Registros | Função |
 |:---:|---|---:|---|
-| 🟡 **Fato** | `fato_vendas` | 10.000 | Registra as vendas e suas medidas |
-| 🔵 **Dimensão** | `dim_calendario` | 1.096 | Análises por dia, mês, trimestre e ano |
-| 🔵 **Dimensão** | `dim_cliente` | 500 | Análises por cliente, cidade e estado |
-| 🔵 **Dimensão** | `dim_produto` | 500 | Análises por produto, categoria e marca |
-| 🔵 **Dimensão** | `dim_loja` | 30 | Análises por loja, canal e região |
+| **Fato** | `fato_vendas` | 10.000 | Registra as vendas e suas medidas |
+| **Dimensão** | `dim_calendario` | 1.096 | Análises por dia, mês, trimestre e ano |
+| **Dimensão** | `dim_cliente` | 500 | Análises por cliente, cidade e estado |
+| **Dimensão** | `dim_produto` | 500 | Análises por produto, categoria e marca |
+| **Dimensão** | `dim_loja` | 30 | Análises por loja, canal e região |
 
 <details>
-<summary><b>🔑 Chaves e relacionamentos</b></summary>
-
-<br />
+<summary><b>Chaves e relacionamentos</b></summary>
 
 | Dimensão | Chave primária | Chave estrangeira na fato | Cardinalidade |
 |---|---|---|:---:|
@@ -173,9 +166,7 @@ valor_total = quantidade × preco_unitario × (1 − desconto)
 </details>
 
 <details>
-<summary><b>🏪 Canais de venda e regiões</b></summary>
-
-<br />
+<summary><b>Canais de venda e regiões</b></summary>
 
 A dimensão `dim_loja` possui 30 pontos de venda:
 
@@ -189,11 +180,7 @@ Regiões presentes: **Sudeste**, **Sul**, **Nordeste**, **Centro-Oeste** e **Nor
 
 </details>
 
-<br />
-
----
-
-## 🚀 Começando
+## Instalação e execução
 
 ### Pré-requisitos
 
@@ -202,13 +189,13 @@ Regiões presentes: **Sudeste**, **Sul**, **Nordeste**, **Centro-Oeste** e **Nor
 | [MySQL Community Server 8.0+](https://dev.mysql.com/downloads/mysql/) | Sistema gerenciador do banco de dados |
 | [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) | Interface para executar o script e consultar os dados |
 
-> ⚠️ **Importante:** é necessário **MySQL 8.0 ou superior**. O script usa CTEs recursivas, que não existem em versões anteriores.
+> **Importante:** é necessário **MySQL 8.0 ou superior**. O script usa CTEs recursivas, que não existem em versões anteriores.
 
 ### Opção 1 · MySQL Workbench
 
 1. Abra o Workbench e conecte-se ao seu servidor.
 2. Vá em **File → Open SQL Script** e selecione `db_vendas.sql`.
-3. Clique no ícone do raio ⚡ (**Execute**) para rodar o script inteiro.
+3. Clique no ícone do raio (**Execute**) para rodar o script inteiro.
 4. Atualize o painel **Schemas**: o banco `db_vendas` já estará lá.
 
 ### Opção 2 · Linha de comando
@@ -217,7 +204,7 @@ Regiões presentes: **Sudeste**, **Sul**, **Nordeste**, **Centro-Oeste** e **Nor
 mysql -u root -p < db_vendas.sql
 ```
 
-### Conferindo se deu certo
+### Validação da instalação
 
 ```sql
 USE db_vendas;
@@ -239,13 +226,9 @@ Resultado esperado:
 | dim_loja | 30 |
 | fato_vendas | 10000 |
 
-> 🔄 O script **recria** as tabelas com os mesmos nomes. Se você já tem um `db_vendas`, as tabelas serão substituídas.
+> **Atenção:** o script **recria** as tabelas com os mesmos nomes. Se você já tem um `db_vendas`, as tabelas serão substituídas.
 
-<br />
-
----
-
-## 🧹 Dados "sujos" de propósito
+## Qualidade dos dados
 
 A base foi criada com **inconsistências intencionais**, simulando os problemas que aparecem em dados reais. Elas estão na seção 9 do script e servem para exercícios de exploração, tratamento e preparação de dados.
 
@@ -260,22 +243,18 @@ A base foi criada com **inconsistências intencionais**, simulando os problemas 
 | `dim_cliente` | Nomes em caixa alta | `WHERE nome = UPPER(nome)` |
 | `dim_produto` | Marca ausente | `WHERE marca IS NULL` |
 
-> 🎯 **Desafio:** antes de calcular qualquer indicador, tente identificar e tratar essas inconsistências. Elas afetam diretamente os resultados.
+>  **Desafio:** antes de calcular qualquer indicador, tente identificar e tratar essas inconsistências. Elas afetam diretamente os resultados.
 
-<br />
+## Consultas analíticas
 
----
-
-## 🔍 Consultas de exemplo
-
-O script já traz uma seção com consultas analíticas. Veja algumas:
+As consultas a seguir demonstram aplicações analíticas da base. Os exemplos de faturamento consideram pedidos com status `Entregue`. Os resultados podem ser afetados pelas inconsistências intencionais; utilize a base tratada para indicadores definitivos.
 
 <details>
-<summary><b>📈 Faturamento por ano e mês</b></summary>
+<summary><b>Faturamento por ano e mês</b></summary>
 
 ```sql
 SELECT c.ano, c.mes, c.nome_mes,
-       COUNT(*)           AS qtd_vendas,
+       COUNT(*)           AS qtd_registros_venda,
        SUM(f.valor_total) AS faturamento
 FROM fato_vendas f
 JOIN dim_calendario c ON c.id_data = f.id_data
@@ -287,7 +266,7 @@ ORDER BY c.ano, c.mes;
 </details>
 
 <details>
-<summary><b>📦 Faturamento por categoria</b></summary>
+<summary><b>Faturamento por categoria</b></summary>
 
 ```sql
 SELECT p.categoria,
@@ -303,13 +282,13 @@ ORDER BY faturamento DESC;
 </details>
 
 <details>
-<summary><b>🏪 Desempenho por canal</b></summary>
+<summary><b>Desempenho por canal</b></summary>
 
 ```sql
 SELECT l.canal,
-       COUNT(*)                     AS qtd_vendas,
+       COUNT(*)                     AS qtd_registros_venda,
        SUM(f.valor_total)           AS faturamento,
-       ROUND(AVG(f.valor_total), 2) AS ticket_medio
+       ROUND(AVG(f.valor_total), 2) AS valor_medio_por_registro
 FROM fato_vendas f
 JOIN dim_loja l ON l.id_loja = f.id_loja
 WHERE f.status_pedido = 'Entregue'
@@ -320,11 +299,11 @@ ORDER BY faturamento DESC;
 </details>
 
 <details>
-<summary><b>🏆 Top 10 clientes</b></summary>
+<summary><b>Top 10 clientes</b></summary>
 
 ```sql
 SELECT cl.id_cliente, cl.nome,
-       COUNT(*)           AS qtd_compras,
+       COUNT(*)           AS qtd_registros_compra,
        SUM(f.valor_total) AS total_comprado
 FROM fato_vendas f
 JOIN dim_cliente cl ON cl.id_cliente = f.id_cliente
@@ -337,14 +316,14 @@ LIMIT 10;
 </details>
 
 <details>
-<summary><b>↩️ Impacto das devoluções por ano</b></summary>
+<summary><b>Impacto das devoluções por ano</b></summary>
 
 ```sql
 SELECT c.ano,
        SUM(CASE WHEN f.status_pedido = 'Devolvido' THEN f.valor_total ELSE 0 END) AS valor_devolvido,
        SUM(f.valor_total) AS valor_bruto,
        ROUND(100 * SUM(CASE WHEN f.status_pedido = 'Devolvido' THEN f.valor_total ELSE 0 END)
-                 / SUM(f.valor_total), 2) AS pct_devolvido
+                 / NULLIF(SUM(f.valor_total), 0), 2) AS pct_devolvido
 FROM fato_vendas f
 JOIN dim_calendario c ON c.id_data = f.id_data
 GROUP BY c.ano
@@ -353,11 +332,7 @@ ORDER BY c.ano;
 
 </details>
 
-<br />
-
----
-
-## 🗂️ Estrutura do repositório
+## Estrutura do repositório
 
 ```text
 compre-mais-db/
@@ -366,7 +341,7 @@ compre-mais-db/
 └── README.md         # Este arquivo
 ```
 
-### 📜 Organização do script
+### Organização do script
 
 | Seção | Conteúdo |
 |:---:|---|
@@ -381,11 +356,7 @@ compre-mais-db/
 | 10 | Validação da carga |
 | 11 | Consultas analíticas de exemplo |
 
-<br />
-
----
-
-## 🛠️ Detalhes técnicos
+## Especificações técnicas
 
 | Característica | Configuração |
 |---|---|
@@ -397,27 +368,17 @@ compre-mais-db/
 | **Convenção de nomes** | `dim_` para dimensões, `fato_` para a fato, `snake_case`, prefixo `id_` nas chaves |
 | **Período das vendas** | 01/01/2023 a 31/12/2025 (entregas podem avançar para 2026) |
 
-> 📝 Todos os dados são **fictícios**, gerados por script. Nomes de clientes, produtos e lojas não representam pessoas ou empresas reais.
+> Todos os dados são **fictícios**, gerados por script. Nomes de clientes, produtos e lojas não representam pessoas ou empresas reais.
 
-<br />
-
----
-
-## 📚 Para continuar estudando
+## Referências
 
 | Recurso | Link |
 |---|---|
 | MySQL 8.4 Reference Manual | [dev.mysql.com/doc/refman/8.4](https://dev.mysql.com/doc/refman/8.4/en/) |
 | Tutorial de SQL (W3Schools) | [w3schools.com/sql](https://www.w3schools.com/sql/) |
 
-<br />
-
 ---
 
-<div align="center">
+## Contexto educacional
 
-**Gostou do projeto? Deixe uma ⭐ no repositório!**
-
-Feito com 💙 para quem está aprendendo a transformar dados em informação.
-
-</div>
+Projeto desenvolvido no contexto do **Bootcamp de Analista de Dados da Generation Brasil**, voltado à prática de SQL, modelagem de dados, qualidade da informação e análise de indicadores de negócio. A Compre+ e os dados utilizados são fictícios e destinados a fins educacionais.
